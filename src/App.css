@@ -427,6 +427,53 @@ body {
   font-weight: 700;
 }
 
+/* ── Adverse Effects table ────────────────────────────────────────────── */
+
+.ae-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.ae-th {
+  text-align: left;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-muted);
+  padding: 4px 8px 6px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ae-th--prev {
+  text-align: right;
+  padding-right: 0;
+}
+
+.ae-row {
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.ae-row:last-child {
+  border-bottom: none;
+}
+
+.ae-effect {
+  padding: 5px 8px 5px 0;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.ae-prevalence {
+  padding: 5px 0;
+  text-align: right;
+  color: #DC2626;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .card__notes {
   background: var(--color-bg);
   border: 1px solid var(--color-border);

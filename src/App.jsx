@@ -71,13 +71,39 @@ function TreatmentCard({ treatment }) {
             <p className="card__text">{treatment.whyUsed}</p>
           </div>
 
+          {treatment.efficacy && (
+            <div className="card__section">
+              <p className="card__label">Clinical Efficacy</p>
+              <p className="card__text">{treatment.efficacy}</p>
+            </div>
+          )}
+
           <div className="card__section">
-            <p className="card__label">Key risks &amp; side effects</p>
-            <ul className="card__risks">
-              {treatment.risks.map((r, i) => (
-                <li key={i}>{r}</li>
-              ))}
-            </ul>
+            <p className="card__label">Adverse Effects</p>
+            {treatment.adverseEffects ? (
+              <table className="ae-table">
+                <thead>
+                  <tr>
+                    <th className="ae-th ae-th--effect">Effect</th>
+                    <th className="ae-th ae-th--prev">Prevalence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {treatment.adverseEffects.map((ae, i) => (
+                    <tr key={i} className="ae-row">
+                      <td className="ae-effect">{ae.effect}</td>
+                      <td className="ae-prevalence">{ae.prevalence}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <ul className="card__risks">
+                {treatment.risks.map((r, i) => (
+                  <li key={i}>{r}</li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {treatment.notes && (
