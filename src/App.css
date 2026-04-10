@@ -1,0 +1,464 @@
+/* ── Reset & base ─────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg:         #F4F5F6;
+  --color-surface:    #FFFFFF;
+  --color-border:     #D1D5DB;
+  --color-text:       #111827;
+  --color-muted:      #6B7280;
+  --color-primary:    #31373D;
+  --color-primary-lt: #EAEBEC;
+
+  --first-bg:   #D1FAE5;
+  --first-fg:   #065F46;
+  --second-bg:  #FEF3C7;
+  --second-fg:  #92400E;
+  --off-bg:     #E5E7EB;
+  --off-fg:     #374151;
+
+  --transition: 0.14s ease;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── Layout ───────────────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 0 72px;
+}
+
+.page {
+  width: 100%;
+  max-width: 480px;
+  padding-top: 40px;
+}
+
+/* ── Home page ────────────────────────────────────────────────────────── */
+
+.home-header {
+  padding: 0 16px;
+  margin-bottom: 28px;
+}
+
+.home-header__title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.home-header__subtitle {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+/* ── Search ───────────────────────────────────────────────────────────── */
+
+.search-wrap {
+  position: relative;
+  margin-bottom: 32px;
+  padding: 0 16px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 15px 44px 15px 46px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 2px solid var(--color-primary);
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+  transition: box-shadow var(--transition);
+}
+
+.search-input:focus {
+  box-shadow: 0 0 0 3px rgba(49, 55, 61, 0.15);
+}
+
+.search-input::placeholder {
+  color: #9CA3AF;
+  font-weight: 400;
+}
+
+.search-clear {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  padding: 4px 8px;
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+.search-clear:hover {
+  color: var(--color-text);
+}
+
+/* ── Specialty sections ───────────────────────────────────────────────── */
+
+.specialty-section {
+  margin-bottom: 28px;
+}
+
+.specialty-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  padding: 0 16px;
+  margin-bottom: 0;
+  border-left: 3px solid var(--color-primary);
+  margin-left: 16px;
+  padding-left: 10px;
+}
+
+/* ── Condition list & card ────────────────────────────────────────────── */
+
+.condition-list {
+  margin-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.condition-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--color-surface);
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  text-align: left;
+  gap: 8px;
+  transition: background var(--transition);
+}
+
+.condition-card:hover {
+  background: var(--color-primary-lt);
+}
+
+.condition-card:active {
+  background: #D8DADB;
+}
+
+.condition-card__name {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.condition-card__count {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.condition-card__arrow {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-left: 4px;
+}
+
+/* ── Condition page ───────────────────────────────────────────────────── */
+
+.condition-page {
+  padding-top: 0;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: 14px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: color var(--transition), background var(--transition);
+}
+
+.back-btn:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-lt);
+}
+
+.condition-hero {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 16px 16px;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.condition-hero__name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.condition-hero__count {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* ── Filter bar ───────────────────────────────────────────────────────── */
+
+.filter-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+
+.filter-btn {
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: none;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition);
+}
+
+.filter-btn:last-child {
+  border-right: none;
+}
+
+.filter-btn:hover {
+  background: var(--color-primary-lt);
+  color: var(--color-primary);
+}
+
+.filter-btn--active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.filter-btn--active:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* ── Treatment list ───────────────────────────────────────────────────── */
+
+.treatment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 12px;
+  padding: 0 16px;
+}
+
+/* ── Treatment card ───────────────────────────────────────────────────── */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-bottom: none;
+  padding: 16px;
+  cursor: pointer;
+  transition: background var(--transition);
+  outline: none;
+}
+
+.card:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card:hover {
+  background: #FAFAFA;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.card--expanded {
+  border-left: 3px solid var(--color-primary);
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.card__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.card__chevron {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+/* ── Badge ────────────────────────────────────────────────────────────── */
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge--first  { background: var(--first-bg);  color: var(--first-fg);  }
+.badge--second { background: var(--second-bg); color: var(--second-fg); }
+.badge--off    { background: var(--off-bg);    color: var(--off-fg);    }
+
+/* ── Card body ────────────────────────────────────────────────────────── */
+
+.card__body {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.card__section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.card__text {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.card__risks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card__risks li {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  padding-left: 14px;
+  position: relative;
+}
+
+.card__risks li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: #EF4444;
+  font-weight: 700;
+}
+
+.card__notes {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  padding: 10px 12px;
+}
+
+.card__notes .card__label {
+  color: var(--color-primary);
+}
+
+/* ── Empty state ──────────────────────────────────────────────────────── */
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* ── Disclaimer footer ────────────────────────────────────────────────── */
+
+.disclaimer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-primary);
+  color: #A8ACAF;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 0.75rem;
+  z-index: 100;
+  letter-spacing: 0.02em;
+}
